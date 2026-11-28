@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+@theme {
+  /* Brand Colors */
+  --color-forest-green: #174B2B;
+  --color-deep-green: #103522;
+  --color-warm-orange: #E87932;
+  --color-soft-sage: #EAF1E9;
+  --color-warm-ivory: #F8F7F1;
+  --color-charcoal: #333D36;
+
+  /* Fonts */
+  --font-display: "Manrope", sans-serif;
+  --font-sans: "DM Sans", sans-serif;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-charcoal);
+    background-color: var(--color-warm-ivory);
+    margin: 0;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-deep-green);
+  }
+}
