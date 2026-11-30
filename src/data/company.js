@@ -119,3 +119,83 @@ export const APPROACH_STAGES = [
     description: "Clear reports, dashboards and validation workshops.",
   },
 ];
+export const PURPOSE_VISION_MISSION = {
+  purpose: {
+    label: "Purpose",
+    statement: "We exist to engineer Africa's sustainable future.",
+    detail:
+      "We leverage research, data analytics, technology and strategic advisory to strengthen institutions, improve public policy, enhance development programming and build resilient communities. By transforming complex evidence into actionable intelligence, we enable organisations to make informed decisions that create lasting social, economic and environmental impact.",
+  },
+  vision: {
+    label: "Vision",
+    statement:
+      "To be Africa's most trusted advisory, research and impact consulting firm, driving evidence-based transformation for sustainable development.",
+  },
+  mission: {
+    label: "Mission",
+    statement:
+      "To empower governments, organisations and communities through innovative research, strategic advisory, advanced analytics and evidence-based solutions that accelerate inclusive, resilient and sustainable development across Africa.",
+  },
+};
+
+export const WHO_WE_SERVE = [
+  "Governments",
+  "Multilateral organisations",
+  "International NGOs",
+  "Philanthropic foundations and donors",
+  "Research institutions and academia",
+  "Private sector organisations",
+  "Development partners",
+  "Communities",
+];
+
+export const WHERE_WE_WORK = {
+  summary:
+    "Sahelion Africa Group is building a strong presence across Africa through strategic partnerships and multidisciplinary expertise. Our work spans East, West, Central and Southern Africa.",
+  ambition:
+    "Our ambition is to become Africa's leading home-grown advisory and impact consulting firm, delivering world-class solutions that respond to the continent's evolving development challenges while contributing to global sustainable development.",
+  regions: [
+    "East Africa",
+    "West Africa",
+    "Central Africa",
+    "Southern Africa",
+  ],
+};
+
+export const CORE_VALUES = [
+  {
+    title: "Integrity",
+    description:
+      "We report what the evidence shows, including what did not work.",
+  },
+  {
+    title: "Rigour",
+    description:
+      "Sound sampling, tested tools and audited data quality on every study.",
+  },
+  {
+    title: "Respect",
+    description:
+      "Informed consent, privacy and dignity for every participant.",
+  },
+  {
+    title: "Inclusion",
+    description:
+      "Women, youth and people with disabilities are counted, using the Washington Group questions.",
+  },
+  {
+    title: "Innovation",
+    description:
+      "We bring AI, digital platforms and geospatial intelligence into everyday decision-making.",
+  },
+  {
+    title: "Usefulness",
+    description:
+      "Findings and recommendations are written for the people who must act on them.",
+  },
+  {
+    title: "Ownership",
+    description:
+      "We build systems and skills your team keeps after the assignment ends.",
+  },
+];
