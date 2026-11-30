@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route } from "react-router-dom";
 import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
 import About from "./pages/About";
+import Services from "./pages/Services";
 
 function PlaceholderPage({ title }) {
   return (
@@ -26,7 +27,7 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route
             path="/services"
-            element={<PlaceholderPage title="Our Services" />}
+            element={<Services />}
           />
           <Route
             path="/approach"
