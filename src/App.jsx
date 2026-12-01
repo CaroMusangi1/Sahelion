@@ -4,6 +4,10 @@ import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
 import About from "./pages/About";
 import Services from "./pages/Services";
+import Approach from "./pages/Approach";
+import Impact from "./pages/Impact";
+import Team from "./pages/Team";
+import Contact from "./pages/Contact";
 
 function PlaceholderPage({ title }) {
   return (
@@ -31,16 +35,16 @@ export default function App() {
           />
           <Route
             path="/approach"
-            element={<PlaceholderPage title="Our Approach" />}
+            element={<Approach />}
           />
           <Route
             path="/impact"
-            element={<PlaceholderPage title="Our Impact" />}
+            element={<Impact />}
           />
-          <Route path="/team" element={<PlaceholderPage title="Our Team" />} />
+          <Route path="/team" element={<Team />} />
           <Route
             path="/contact"
-            element={<PlaceholderPage title="Contact Us" />}
+            element={<Contact />}
           />
         </Routes>
       </MainLayout>

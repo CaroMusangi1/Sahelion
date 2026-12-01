@@ -199,3 +199,86 @@ export const CORE_VALUES = [
       "We build systems and skills your team keeps after the assignment ends.",
   },
 ];
+export const APPROACH_DETAILED_STAGES = [
+  {
+    step: "01",
+    title: "Understand",
+    subtitle: "Context, Theory of Change & Decision Needs",
+        deliverables: [
+      "Inception consultations and stakeholder mapping",
+      "Theory of Change (ToC) and results framework review",
+      "Evaluability assessment and priority learning questions",
+    ],
+  },
+  {
+    step: "02",
+    title: "Design",
+    subtitle: "Rigorous Methods, Sampling & Tested Tools",
+        deliverables: [
+      "Inception report and statistical sampling protocol",
+      "Digitised survey instruments (KoboToolbox, ODK, SurveyCTO)",
+      "Ethical clearance package and field enumerator manual",
+    ],
+  },
+  {
+    step: "03",
+    title: "Collect",
+    subtitle: "Trained Field Teams & Real-Time Quality Audits",
+          
+    deliverables: [
+      "Enumerator training, role-play and pilot field testing",
+      "Daily automated data quality audits and high-frequency checks",
+      "Weekly field progress briefings with client focal points",
+    ],
+  },
+  {
+    step: "04",
+    title: "Analyse",
+    subtitle: "Disaggregated, Reproducible & Multi-Dimensional Insight",
+        deliverables: [
+      "Cleaned, anonymised datasets with full codebooks",
+      "Econometric, statistical, thematic and GIS spatial analysis",
+      "Internal peer review and methodological audit",
+    ],
+  },
+  {
+    step: "05",
+    title: "Share",
+    subtitle: "Actionable Outputs, Validation & Ownership Transfer",
+       deliverables: [
+      "Decision-oriented final report and executive policy brief",
+      "Interactive decision dashboard or custom analytical tool",
+      "Stakeholder validation workshop and capacity handover",
+    ],
+  },
+];
+
+export const DATA_QUALITY_PILLARS = [
+  {
+    title: "Digital Logic & Skip-Pattern Validation",
+  },
+  {
+    title: "Daily High-Frequency Checks (HFCs)",
+  },
+  {
+    title: "Independent Back-Checks & Accompaniments",
+  },
+  {
+    title: "Reproducible Code & Peer Review",
+   },
+];
+
+export const ETHICS_AND_INCLUSION = [
+  {
+    title: "Informed Consent & Do No Harm",
+      },
+  {
+    title: "Data Protection & Privacy Compliance",
+      },
+  {
+    title: "Washington Group Disability Inclusion",
+     },
+  {
+    title: "Gender Equality & Social Inclusion (GESI)",
+    },
+];
