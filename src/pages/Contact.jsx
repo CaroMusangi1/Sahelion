@@ -118,8 +118,7 @@ export default function Contact() {
     setIsSubmitting(true);
     setStatus({ type: "idle", message: "" });
 
-    // Matches your EmailJS template variables: {{title}}, {{from_name}}, {{reply_to}}, {{subject}}, {{message}}
-    const orgLine = formData.organization.trim()
+        const orgLine = formData.organization.trim()
       ? `Organisation: ${formData.organization.trim()}\n\n`
       : "";
 
@@ -142,6 +141,9 @@ export default function Contact() {
           "Thank you. Your enquiry has been sent to our team—we reply within two working days.",
       });
       setFormData(INITIAL_FORM);
+      document
+        .getElementById("contact-form-panel")
+        ?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     } catch {
       setStatus({
         type: "error",
@@ -281,174 +283,225 @@ export default function Contact() {
               </div>
             </aside>
 
-            {/* Right Column: Inquiry Form */}
-            <div className="lg:col-span-7 rounded-sm border border-deep-green/15 bg-white p-6 sm:p-10">
-              <h2
-                id="contact-form-heading"
-                className="font-display text-2xl font-bold text-deep-green"
-              >
-                Send an Enquiry
-              </h2>
-              <p className="mt-2 text-sm text-charcoal/80">
-                Tell us about your evaluation, research, or advisory needs.
-              </p>
-
-              <form onSubmit={handleSubmit} noValidate className="mt-6 space-y-5">
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="fullName"
-                      className="block font-display text-xs font-bold uppercase tracking-wider text-deep-green"
-                    >
-                      Full Name *
-                    </label>
-                    <input
-                      id="fullName"
-                      name="fullName"
-                      type="text"
-                      required
-                      value={formData.fullName}
-                      onChange={handleChange}
-                      placeholder="Your full name"
-                      className="mt-2 w-full rounded-sm border border-deep-green/25 bg-warm-ivory/40 px-4 py-2.5 text-sm text-charcoal focus:border-forest-green focus:bg-white focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="email"
-                      className="block font-display text-xs font-bold uppercase tracking-wider text-deep-green"
-                    >
-                      Email Address *
-                    </label>
-                    <input
-                      id="email"
-                      name="email"
-                      type="email"
-                      required
-                      value={formData.email}
-                      onChange={handleChange}
-                      placeholder="you@organization.org"
-                      className="mt-2 w-full rounded-sm border border-deep-green/25 bg-warm-ivory/40 px-4 py-2.5 text-sm text-charcoal focus:border-forest-green focus:bg-white focus:outline-none"
-                    />
-                  </div>
-                </div>
-
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
-                  <div>
-                    <label
-                      htmlFor="organization"
-                      className="block font-display text-xs font-bold uppercase tracking-wider text-deep-green"
-                    >
-                      Organisation
-                    </label>
-                    <input
-                      id="organization"
-                      name="organization"
-                      type="text"
-                      value={formData.organization}
-                      onChange={handleChange}
-                      placeholder="Institution, NGO, or agency"
-                      className="mt-2 w-full rounded-sm border border-deep-green/25 bg-warm-ivory/40 px-4 py-2.5 text-sm text-charcoal focus:border-forest-green focus:bg-white focus:outline-none"
-                    />
-                  </div>
-
-                  <div>
-                    <label
-                      htmlFor="inquiryType"
-                      className="block font-display text-xs font-bold uppercase tracking-wider text-deep-green"
-                    >
-                      Service of Interest
-                    </label>
-                    <select
-                      id="inquiryType"
-                      name="inquiryType"
-                      value={formData.inquiryType}
-                      onChange={handleChange}
-                      className="mt-2 w-full rounded-sm border border-deep-green/25 bg-warm-ivory/40 px-4 py-2.5 text-sm text-charcoal focus:border-forest-green focus:bg-white focus:outline-none"
-                    >
-                      {INQUIRY_TOPICS.map((topic) => (
-                        <option key={topic} value={topic}>
-                          {topic}
-                        </option>
-                      ))}
-                    </select>
-                  </div>
-                </div>
-
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block font-display text-xs font-bold uppercase tracking-wider text-deep-green"
-                  >
-                    Message *
-                  </label>
-                  <textarea
-                    id="message"
-                    name="message"
-                    rows={5}
-                    required
-                    value={formData.message}
-                    onChange={handleChange}
-                    placeholder="Share terms of reference, project timeline, scope, or questions..."
-                    className="mt-2 w-full rounded-sm border border-deep-green/25 bg-warm-ivory/40 px-4 py-2.5 text-sm text-charcoal focus:border-forest-green focus:bg-white focus:outline-none"
-                  />
-                </div>
-
-                {/* Data Protection Consent */}
-                <div className="rounded-sm bg-soft-sage/60 p-4 border border-deep-green/10">
-                  <label className="flex items-start gap-3 cursor-pointer">
-                    <input
-                      type="checkbox"
-                      name="consent"
-                      checked={formData.consent}
-                      onChange={handleChange}
-                      className="mt-1 h-4 w-4 rounded-sm border-deep-green/40 text-forest-green focus:ring-forest-green"
-                    />
-                    <span className="text-xs leading-relaxed text-charcoal/90">
-                      <FiShield
-                        className="inline h-3.5 w-3.5 text-forest-green mr-1 align-text-bottom"
-                        aria-hidden="true"
-                      />
-                      In line with the Kenya Data Protection Act, 2019, we use
-                      the details you share only to respond to your enquiry. We
-                      do not sell your data.
-                    </span>
-                  </label>
-                </div>
-
-                {/* Status Banner */}
-                {status.type === "success" && (
-                  <div
-                    role="status"
-                    className="flex items-start gap-2.5 rounded-sm bg-forest-green/10 border border-forest-green/30 p-4 text-sm font-medium text-deep-green"
-                  >
-                    <FiCheckCircle
-                      className="mt-0.5 h-5 w-5 text-forest-green shrink-0"
-                      aria-hidden="true"
-                    />
-                    <span>{status.message}</span>
-                  </div>
-                )}
-
-                {status.type === "error" && (
-                  <div
-                    role="alert"
-                    className="rounded-sm bg-warm-orange/15 border border-warm-orange/40 p-4 text-sm font-medium text-deep-green"
-                  >
-                    {status.message}
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  disabled={isSubmitting}
-                  className="inline-flex items-center justify-center gap-2 rounded-sm bg-warm-orange px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-white transition hover:bg-deep-green disabled:opacity-60 cursor-pointer"
+            {/* Right Column: Inquiry Form / Confirmation Card */}
+            <div
+              id="contact-form-panel"
+              className="lg:col-span-7 rounded-sm border border-deep-green/15 bg-white p-6 sm:p-10"
+            >
+              {status.type === "success" ? (
+                <div
+                  role="status"
+                  aria-live="polite"
+                  className="py-6 text-center sm:text-left space-y-5"
                 >
-                  <FiSend className="h-4 w-4" aria-hidden="true" />
-                  <span>{isSubmitting ? "Sending..." : "Send Enquiry"}</span>
-                </button>
-              </form>
+                  <div className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-forest-green/15 text-forest-green">
+                    <FiCheckCircle className="h-8 w-8" aria-hidden="true" />
+                  </div>
+
+                  <div className="space-y-2">
+                    <p className="font-display text-xs font-bold uppercase tracking-[0.16em] text-warm-orange">
+                      Enquiry Received
+                    </p>
+                    <h2 className="font-display text-2xl sm:text-3xl font-extrabold text-deep-green">
+                      Message Sent Successfully
+                    </h2>
+                    <p className="text-sm sm:text-base leading-relaxed text-charcoal/85">
+                      {status.message}
+                    </p>
+                  </div>
+
+                  <div className="rounded-sm border border-deep-green/10 bg-soft-sage/50 p-4 text-xs sm:text-sm text-charcoal/90">
+                    Need immediate assistance? Call or WhatsApp us at{" "}
+                    <a
+                      href={`tel:${OFFICIAL_PHONE_TEL}`}
+                      className="font-semibold text-deep-green underline underline-offset-4"
+                    >
+                      {OFFICIAL_PHONE_DISPLAY}
+                    </a>
+                    .
+                  </div>
+
+                  <div className="pt-2 flex flex-wrap gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setStatus({ type: "idle", message: "" })}
+                      className="inline-flex items-center justify-center rounded-sm bg-deep-green px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-white transition hover:bg-forest-green cursor-pointer"
+                    >
+                      Send Another Enquiry
+                    </button>
+                    <a
+                      href={whatsappUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center justify-center gap-2 rounded-sm border border-deep-green/25 px-5 py-2.5 font-display text-xs font-bold uppercase tracking-wider text-deep-green transition hover:border-forest-green hover:text-forest-green"
+                    >
+                      <FiMessageCircle className="h-4 w-4" aria-hidden="true" />
+                      <span>Chat on WhatsApp</span>
+                    </a>
+                  </div>
+                </div>
+              ) : (
+                <>
+                  <h2
+                    id="contact-form-heading"
+                    className="font-display text-2xl font-bold text-deep-green"
+                  >
+                    Send an Enquiry
+                  </h2>
+                  <p className="mt-2 text-sm text-charcoal/80">
+                    Tell us about your evaluation, research, or advisory needs.
+                  </p>
+
+                  <form
+                    onSubmit={handleSubmit}
+                    noValidate
+                    className="mt-6 space-y-5"
+                  >
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="fullName"
+                          className="block font-display text-xs font-bold uppercase tracking-wider text-deep-green"
+                        >
+                          Full Name *
+                        </label>
+                        <input
+                          id="fullName"
+                          name="fullName"
+                          type="text"
+                          required
+                          value={formData.fullName}
+                          onChange={handleChange}
+                          placeholder="Your full name"
+                          className="mt-2 w-full rounded-sm border border-deep-green/25 bg-warm-ivory/40 px-4 py-2.5 text-sm text-charcoal focus:border-forest-green focus:bg-white focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="email"
+                          className="block font-display text-xs font-bold uppercase tracking-wider text-deep-green"
+                        >
+                          Email Address *
+                        </label>
+                        <input
+                          id="email"
+                          name="email"
+                          type="email"
+                          required
+                          value={formData.email}
+                          onChange={handleChange}
+                          placeholder="you@organization.org"
+                          className="mt-2 w-full rounded-sm border border-deep-green/25 bg-warm-ivory/40 px-4 py-2.5 text-sm text-charcoal focus:border-forest-green focus:bg-white focus:outline-none"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+                      <div>
+                        <label
+                          htmlFor="organization"
+                          className="block font-display text-xs font-bold uppercase tracking-wider text-deep-green"
+                        >
+                          Organisation
+                        </label>
+                        <input
+                          id="organization"
+                          name="organization"
+                          type="text"
+                          value={formData.organization}
+                          onChange={handleChange}
+                          placeholder="Institution, NGO, or agency"
+                          className="mt-2 w-full rounded-sm border border-deep-green/25 bg-warm-ivory/40 px-4 py-2.5 text-sm text-charcoal focus:border-forest-green focus:bg-white focus:outline-none"
+                        />
+                      </div>
+
+                      <div>
+                        <label
+                          htmlFor="inquiryType"
+                          className="block font-display text-xs font-bold uppercase tracking-wider text-deep-green"
+                        >
+                          Service of Interest
+                        </label>
+                        <select
+                          id="inquiryType"
+                          name="inquiryType"
+                          value={formData.inquiryType}
+                          onChange={handleChange}
+                          className="mt-2 w-full rounded-sm border border-deep-green/25 bg-warm-ivory/40 px-4 py-2.5 text-sm text-charcoal focus:border-forest-green focus:bg-white focus:outline-none"
+                        >
+                          {INQUIRY_TOPICS.map((topic) => (
+                            <option key={topic} value={topic}>
+                              {topic}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label
+                        htmlFor="message"
+                        className="block font-display text-xs font-bold uppercase tracking-wider text-deep-green"
+                      >
+                        Message *
+                      </label>
+                      <textarea
+                        id="message"
+                        name="message"
+                        rows={5}
+                        required
+                        value={formData.message}
+                        onChange={handleChange}
+                        placeholder="Share terms of reference, project timeline, scope, or questions..."
+                        className="mt-2 w-full rounded-sm border border-deep-green/25 bg-warm-ivory/40 px-4 py-2.5 text-sm text-charcoal focus:border-forest-green focus:bg-white focus:outline-none"
+                      />
+                    </div>
+
+                    {/* Data Protection Consent */}
+                    <div className="rounded-sm bg-soft-sage/60 p-4 border border-deep-green/10">
+                      <label className="flex items-start gap-3 cursor-pointer">
+                        <input
+                          type="checkbox"
+                          name="consent"
+                          checked={formData.consent}
+                          onChange={handleChange}
+                          className="mt-1 h-4 w-4 rounded-sm border-deep-green/40 text-forest-green focus:ring-forest-green"
+                        />
+                        <span className="text-xs leading-relaxed text-charcoal/90">
+                          <FiShield
+                            className="inline h-3.5 w-3.5 text-forest-green mr-1 align-text-bottom"
+                            aria-hidden="true"
+                          />
+                          In line with the Kenya Data Protection Act, 2019, we
+                          use the details you share only to respond to your
+                          enquiry. We do not sell your data.
+                        </span>
+                      </label>
+                    </div>
+
+                    {status.type === "error" && (
+                      <div
+                        role="alert"
+                        className="rounded-sm bg-warm-orange/15 border border-warm-orange/40 p-4 text-sm font-medium text-deep-green"
+                      >
+                        {status.message}
+                      </div>
+                    )}
+
+                    <button
+                      type="submit"
+                      disabled={isSubmitting}
+                      className="inline-flex items-center justify-center gap-2 rounded-sm bg-warm-orange px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-white transition hover:bg-deep-green disabled:opacity-60 cursor-pointer"
+                    >
+                      <FiSend className="h-4 w-4" aria-hidden="true" />
+                      <span>
+                        {isSubmitting ? "Sending..." : "Send Enquiry"}
+                      </span>
+                    </button>
+                  </form>
+                </>
+              )}
             </div>
           </div>
         </div>
