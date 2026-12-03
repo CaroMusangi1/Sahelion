@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import emailjs from "@emailjs/browser";
 import {
   FiCheckCircle,
   FiClock,
@@ -19,6 +20,14 @@ const OFFICIAL_EMAIL = "info@sahelionafricagroup.org";
 const OFFICIAL_PHONE_DISPLAY = "+254 725 254 947";
 const OFFICIAL_PHONE_TEL = "+254725254947";
 const OFFICIAL_WHATSAPP_NUMBER = "254725254947";
+const DEFAULT_WHATSAPP_MESSAGE =
+  "Hello Sahelion Africa Group, I would like to discuss a potential engagement.";
+
+function buildWhatsAppUrl(text = DEFAULT_WHATSAPP_MESSAGE) {
+  return `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(
+    text
+  )}`;
+}
 
 const INITIAL_FORM = {
   fullName: "",
@@ -43,10 +52,9 @@ export default function Contact() {
 
   const [formData, setFormData] = useState(INITIAL_FORM);
   const [status, setStatus] = useState({ type: "idle", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const whatsappUrl = `https://wa.me/${OFFICIAL_WHATSAPP_NUMBER}?text=${encodeURIComponent(
-    "Hello Sahelion Africa Group Ltd, I would like to enquire about your advisory, research, or evaluation services."
-  )}`;
+  const whatsappUrl = buildWhatsAppUrl();
 
   useEffect(() => {
     document.title = "Contact Us | Sahelion Africa Group Ltd";
@@ -57,7 +65,7 @@ export default function Contact() {
     : {
         initial: { opacity: 0, y: 16 },
         animate: { opacity: 1, y: 0 },
-        transition: { duration: 1, ease: "easeOut" },
+        transition: { duration: 0.5, ease: "easeOut" },
       };
 
   const handleChange = (e) => {
@@ -71,7 +79,7 @@ export default function Contact() {
     }
   };
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
 
     if (
@@ -95,24 +103,53 @@ export default function Contact() {
       return;
     }
 
-    // Pre-deployment fallback: opens the user's mail client to info@sahelionafricagroup.org.
-    // Replace this handler with EmailJS once the domain and business email are live.
-    const subject = encodeURIComponent(
-      `[Sahelion Inquiry] ${formData.inquiryType} — ${formData.fullName}`
-    );
-    const body = encodeURIComponent(
-      `Name: ${formData.fullName}\nEmail: ${formData.email}\nOrganisation: ${
-        formData.organization || "N/A"
-      }\nService Area: ${formData.inquiryType}\n\nMessage:\n${formData.message}`
-    );
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
 
-    window.location.href = `mailto:${OFFICIAL_EMAIL}?subject=${subject}&body=${body}`;
+    if (!serviceId || !templateId || !publicKey) {
+      setStatus({
+        type: "error",
+        message: `Email configuration is missing. Please contact us directly at ${OFFICIAL_EMAIL}.`,
+      });
+      return;
+    }
 
-    setStatus({
-      type: "success",
-      message: `Your email draft to ${OFFICIAL_EMAIL} is ready. You can also call ${OFFICIAL_PHONE_DISPLAY} or message us on WhatsApp.`,
-    });
-    setFormData(INITIAL_FORM);
+    setIsSubmitting(true);
+    setStatus({ type: "idle", message: "" });
+
+    // Matches your EmailJS template variables: {{title}}, {{from_name}}, {{reply_to}}, {{subject}}, {{message}}
+    const orgLine = formData.organization.trim()
+      ? `Organisation: ${formData.organization.trim()}\n\n`
+      : "";
+
+    const templateParams = {
+      title: formData.inquiryType,
+      from_name: formData.fullName.trim(),
+      reply_to: formData.email.trim(),
+      subject: formData.inquiryType,
+      message: `${orgLine}${formData.message.trim()}`,
+    };
+
+    try {
+      await emailjs.send(serviceId, templateId, templateParams, {
+        publicKey,
+      });
+
+      setStatus({
+        type: "success",
+        message:
+          "Thank you. Your enquiry has been sent to our team—we reply within two working days.",
+      });
+      setFormData(INITIAL_FORM);
+    } catch {
+      setStatus({
+        type: "error",
+        message: `We could not send your message right now. Please email ${OFFICIAL_EMAIL} or reach us on WhatsApp.`,
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -405,10 +442,11 @@ export default function Contact() {
 
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-sm bg-warm-orange px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-white transition hover:bg-deep-green cursor-pointer"
+                  disabled={isSubmitting}
+                  className="inline-flex items-center justify-center gap-2 rounded-sm bg-warm-orange px-6 py-3 font-display text-sm font-bold uppercase tracking-wider text-white transition hover:bg-deep-green disabled:opacity-60 cursor-pointer"
                 >
                   <FiSend className="h-4 w-4" aria-hidden="true" />
-                  <span>Send Enquiry</span>
+                  <span>{isSubmitting ? "Sending..." : "Send Enquiry"}</span>
                 </button>
               </form>
             </div>
