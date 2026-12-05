@@ -138,7 +138,7 @@ export default function Contact() {
       setStatus({
         type: "success",
         message:
-          "Thank you. Your enquiry has been sent to our team—we reply within two working days.",
+          "Thank you. Your enquiry has been sent to our team. We reply within 24 hours.",
       });
       setFormData(INITIAL_FORM);
       document
@@ -184,7 +184,7 @@ export default function Contact() {
             </h1>
             <p className="mt-4 text-base sm:text-xl leading-relaxed text-soft-sage">
               Have a programme to evaluate? Share your terms of reference. We
-              reply within two working days.
+              reply within 24 hours.
             </p>
           </motion.div>
         </div>
@@ -276,7 +276,7 @@ export default function Contact() {
                       Response Time
                     </h2>
                     <p className="mt-1 text-sm text-charcoal/85">
-                      We reply within two working days.
+                      We reply within 24 hours.
                     </p>
                   </div>
                 </div>

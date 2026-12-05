@@ -269,7 +269,7 @@ export default function Team() {
       {/* D. Final CTA */}
       <CTASection
         heading="Work directly with our leadership and specialist team"
-        supportingText="Share your Terms of Reference or evaluation needs. We respond within two working days."
+        supportingText="Share your Terms of Reference or evaluation needs. We respond within 24 hours."
         buttonLabel="Contact Our Team"
         buttonTo="/contact"
       />
