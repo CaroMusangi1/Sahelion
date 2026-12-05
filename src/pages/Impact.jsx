@@ -1,12 +1,18 @@
+
 import React, { useEffect, useRef, useState } from "react";
-import { motion, useInView, useReducedMotion } from "framer-motion";
-import { FiCheckCircle } from "react-icons/fi";
+import {
+  motion,
+  useInView,
+  useReducedMotion,
+} from "framer-motion";
+import { FiCheckCircle, FiArrowUpRight } from "react-icons/fi";
 import SectionHeading from "../components/SectionHeading";
 import CTASection from "../components/CTASection";
 
 const IMPACT_HERO_IMAGE =
   "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=1600&q=80";
 
+// Track Record Metrics
 const TRACK_RECORD_METRICS = [
   {
     prefix: "USD ",
@@ -34,68 +40,116 @@ const TRACK_RECORD_METRICS = [
   },
 ];
 
+// Four Dimensions of Impact
 const IMPACT_DIMENSIONS = [
   {
+    number: "01",
     sector: "Governance & Public Policy",
-    title: "Evidence-Backed Policy & Budget Decisions",
-        highlight: "Harmonised cross-agency accountability systems",
+    title: "Better Policy Decisions",
+    highlight: "Cross-agency accountability systems",
   },
   {
+    number: "02",
     sector: "Climate & Food Systems",
-    title: "Agro-Ecology & Resilience Measurement",
-        highlight: "Farm-level sustainability & climate metrics",
+    title: "Climate Resilience",
+    highlight: "Farm-level sustainability metrics",
   },
   {
+    number: "03",
     sector: "Health, Education & GESI",
-    title: "Disability- & Gender-Disaggregated Equity",
-        highlight: "100% GESI & disability-disaggregated study designs",
+    title: "Inclusive Development",
+    highlight: "Gender and disability-disaggregated studies",
   },
   {
+    number: "04",
     sector: "MEL Systems & Digital Tools",
-    title: "Institutional Systems Teams Own & Run",
-       highlight: "Built for long-term internal team ownership",
+    title: "Stronger Institutions",
+    highlight: "Systems built for lasting team ownership",
   },
 ];
 
+// Representative Team-Led Assignments
 const SELECTED_ASSIGNMENTS = [
   {
+    number: "01",
     region: "East Africa",
     sector: "MERLI & Consortium Governance",
-    title: "Multi-Agency Consortium MEL Harmonisation",
-        outcome:
-      "Unified quarterly reporting and comparable outcome tracking across all consortium partners.",
+    title: "Multi-Agency MEL Harmonisation",
+    outcome:
+      "Unified reporting and comparable outcomes across consortium partners.",
   },
   {
+    number: "02",
     region: "East & Southern Africa",
     sector: "Climate & Sustainable Food Systems",
-    title: "Agro-Ecological Transition & Resilience Assessment",
-        outcome:
-      "Actionable farm-level evidence guiding extension services and donor climate financing.",
+    title: "Agro-Ecological Resilience Assessment",
+    outcome:
+      "Farm-level evidence informing extension services and climate financing.",
   },
   {
+    number: "03",
     region: "East Africa",
     sector: "Health, WASH & Social Inclusion",
-    title: "Inclusive Community Health & WASH Baseline Evaluation",
-       outcome:
-      "Established defensible baseline benchmarks and equity targets for multi-year implementation.",
+    title: "Community Health & WASH Evaluation",
+    outcome:
+      "Baseline benchmarks and equity targets for multi-year programmes.",
   },
   {
+    number: "04",
     region: "East & West Africa",
     sector: "Economic & Market Systems Advisory",
-    title: "Agricultural Value Chain & Market Systems Diagnostic",
-        outcome:
-      "Targeted investment recommendations adopted by development partners and private-sector actors.",
+    title: "Agricultural Market Systems Diagnostic",
+    outcome:
+      "Investment recommendations for development partners and private-sector actors.",
   },
 ];
 
-function AnimatedMetricCard({ prefix = "", value, suffix = "", label }) {
+// Reusable entrance animation
+const revealUp = {
+  hidden: {
+    opacity: 0,
+    y: 28,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.65,
+      ease: "easeOut",
+    },
+  },
+};
+
+const staggerContainer = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.14,
+    },
+  },
+};
+
+// Animated Track Record Metric
+function AnimatedMetricCard({
+  prefix = "",
+  value,
+  suffix = "",
+  label,
+}) {
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const isInView = useInView(ref, {
+    once: true,
+    amount: 0.3,
+  });
+
   const prefersReducedMotion = useReducedMotion();
-  const [count, setCount] = useState(prefersReducedMotion ? value : 0);
+  const [count, setCount] = useState(
+    prefersReducedMotion ? value : 0
+  );
 
   useEffect(() => {
     if (!isInView) return;
+
     if (prefersReducedMotion) {
       setCount(value);
       return;
@@ -107,8 +161,14 @@ function AnimatedMetricCard({ prefix = "", value, suffix = "", label }) {
 
     const animate = (timestamp) => {
       if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
+
+      const progress = Math.min(
+        (timestamp - startTime) / duration,
+        1
+      );
+
       const eased = 1 - Math.pow(1 - progress, 3);
+
       setCount(Math.round(eased * value));
 
       if (progress < 1) {
@@ -117,12 +177,18 @@ function AnimatedMetricCard({ prefix = "", value, suffix = "", label }) {
     };
 
     frameId = window.requestAnimationFrame(animate);
+
     return () => window.cancelAnimationFrame(frameId);
   }, [isInView, prefersReducedMotion, value]);
 
   return (
-    <div
+    <motion.div
       ref={ref}
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.3 }}
+      transition={{ duration: 0.5 }}
+      whileHover={prefersReducedMotion ? {} : { y: -5 }}
       className="rounded-sm border border-white/15 bg-white/5 p-6"
     >
       <p className="font-display text-3xl sm:text-4xl font-extrabold tracking-tight text-warm-orange">
@@ -130,10 +196,11 @@ function AnimatedMetricCard({ prefix = "", value, suffix = "", label }) {
         {count}
         {suffix}
       </p>
+
       <p className="mt-2 text-sm sm:text-base font-medium leading-snug text-soft-sage">
         {label}
       </p>
-    </div>
+    </motion.div>
   );
 }
 
@@ -149,7 +216,10 @@ export default function Impact() {
     : {
         initial: { opacity: 0, y: 16 },
         animate: { opacity: 1, y: 0 },
-        transition: { duration: 1, ease: "easeOut" },
+        transition: {
+          duration: 1,
+          ease: "easeOut",
+        },
       };
 
   return (
@@ -162,8 +232,11 @@ export default function Impact() {
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-cover bg-center opacity-75"
-          style={{ backgroundImage: `url(${IMPACT_HERO_IMAGE})` }}
+          style={{
+            backgroundImage: `url(${IMPACT_HERO_IMAGE})`,
+          }}
         />
+
         <div
           aria-hidden="true"
           className="absolute inset-0 bg-gradient-to-r from-deep-green/90 via-deep-green/75 to-forest-green/50"
@@ -174,12 +247,14 @@ export default function Impact() {
             <p className="font-display text-xs sm:text-sm font-bold tracking-[0.16em] uppercase text-warm-orange mb-3">
               Evidence to Action Across Africa
             </p>
+
             <h1
               id="impact-hero-heading"
               className="font-display text-3xl sm:text-5xl font-extrabold tracking-tight text-white"
             >
               Our Impact
             </h1>
+
             <p className="mt-4 text-base sm:text-xl leading-relaxed text-soft-sage">
               Measuring what works, strengthening institutions, and turning
               rigorous evidence into lasting social, economic and
@@ -199,6 +274,7 @@ export default function Impact() {
             <p className="font-display text-xs font-bold tracking-[0.16em] uppercase text-warm-orange mb-2">
               Team Leadership Track Record
             </p>
+
             <h2
               id="track-record-heading"
               className="font-display text-2xl sm:text-3xl font-bold text-white"
@@ -227,91 +303,170 @@ export default function Impact() {
         className="bg-warm-ivory py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
+
+          <div className="mb-10">
             <SectionHeading
               eyebrow="Where Evidence Matters"
               title="Four Dimensions of Impact"
+              description="Driving meaningful change across interconnected development priorities."
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.15 }}
+            className="grid grid-cols-1 gap-5 md:grid-cols-2"
+          >
             {IMPACT_DIMENSIONS.map((item) => (
-              <article
-                key={item.title}
-                className="flex flex-col justify-between rounded-sm border border-deep-green/15 bg-white p-6 sm:p-8"
+              <motion.article
+                key={item.number}
+                variants={revealUp}
+                whileHover={
+                  prefersReducedMotion
+                    ? {}
+                    : {
+                        y: -7,
+                        transition: { duration: 0.25 },
+                      }
+                }
+                className="group relative overflow-hidden rounded-sm border border-deep-green/15 bg-white p-6 sm:p-8 transition-shadow duration-300 hover:shadow-xl"
               >
-                <div>
+                {/* Decorative number */}
+                <div className="flex items-start justify-between">
                   <span className="font-display text-xs font-bold tracking-[0.14em] uppercase text-warm-orange">
                     {item.sector}
                   </span>
-                  <h3 className="mt-2 font-display text-xl font-bold text-deep-green">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-sm sm:text-base leading-relaxed text-charcoal/85">
-                    {item.statement}
-                  </p>
+
+                  <span className="font-display text-4xl sm:text-5xl font-extrabold text-deep-green/10 transition-colors duration-300 group-hover:text-warm-orange/30">
+                    {item.number}
+                  </span>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-deep-green/10 flex items-center gap-2 text-xs sm:text-sm font-semibold text-forest-green">
+                <h3 className="mt-5 font-display text-xl sm:text-2xl font-bold text-deep-green">
+                  {item.title}
+                </h3>
+
+                {/* Animated underline */}
+                <div className="mt-4 h-1 w-10 bg-warm-orange transition-all duration-500 group-hover:w-20" />
+
+                <div className="mt-5 flex items-center gap-2 text-sm font-semibold text-forest-green">
                   <FiCheckCircle
                     className="h-4 w-4 shrink-0"
                     aria-hidden="true"
                   />
+
                   <span>{item.highlight}</span>
                 </div>
-              </article>
+
+                {/* Decorative background accent */}
+                <div
+                  aria-hidden="true"
+                  className="absolute -bottom-12 -right-12 h-32 w-32 rounded-full bg-soft-sage/40 transition-transform duration-500 group-hover:scale-150"
+                />
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 
-      {/* D. Representative Team-Led Engagements */}
+      {/* D. Representative Team-Led Assignments */}
       <section
         aria-labelledby="engagements-heading"
         className="bg-soft-sage py-16 sm:py-20 border-t border-deep-green/10"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
+
+          <div className="mb-10">
             <SectionHeading
               eyebrow="Selected Experience"
               title="Representative Team-Led Assignments"
-              description="Examples of evaluations, diagnostics, and MEL systems led by our senior practitioners across Africa."
+              description="Selected work across regions and development sectors."
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
+          <motion.div
+            variants={staggerContainer}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.1 }}
+            className="grid grid-cols-1 gap-5 md:grid-cols-2"
+          >
             {SELECTED_ASSIGNMENTS.map((work) => (
-              <article
-                key={work.title}
-                className="rounded-sm border border-deep-green/12 bg-white p-6 sm:p-8 flex flex-col justify-between"
+              <motion.article
+                key={work.number}
+                variants={revealUp}
+                whileHover={
+                  prefersReducedMotion
+                    ? {}
+                    : {
+                        y: -6,
+                        transition: { duration: 0.25 },
+                      }
+                }
+                className="group relative flex flex-col justify-between overflow-hidden rounded-sm border border-deep-green/12 bg-white p-6 sm:p-8 transition-shadow duration-300 hover:shadow-xl"
               >
                 <div>
-                  <div className="flex flex-wrap items-center gap-2 mb-3">
-                    <span className="rounded-sm bg-deep-green px-2.5 py-1 font-display text-xs font-bold text-white">
+                  {/* Number and region */}
+                  <div className="flex items-center justify-between gap-3">
+                    <span className="rounded-sm bg-deep-green px-3 py-1.5 font-display text-xs font-bold text-white">
                       {work.region}
                     </span>
-                    <span className="font-display text-xs font-bold tracking-wider uppercase text-warm-orange">
-                      {work.sector}
+
+                    <span className="font-display text-3xl font-extrabold text-deep-green/10 transition-colors duration-300 group-hover:text-warm-orange/40">
+                      {work.number}
                     </span>
                   </div>
 
-                  <h3 className="font-display text-lg sm:text-xl font-bold text-deep-green">
+                  {/* Sector */}
+                  <p className="mt-5 font-display text-xs font-bold tracking-[0.13em] uppercase text-warm-orange">
+                    {work.sector}
+                  </p>
+
+                  {/* Assignment */}
+                  <h3 className="mt-2 font-display text-xl sm:text-2xl font-bold leading-snug text-deep-green">
                     {work.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-charcoal/85">
-                    {work.scope}
-                  </p>
                 </div>
 
-                <div className="mt-5 pt-4 border-t border-deep-green/10">
-                  <p className="text-xs sm:text-sm font-semibold text-deep-green">
-                    <span className="text-forest-green">Outcome: </span>
-                    {work.outcome}
-                  </p>
+                {/* Outcome */}
+                <div className="mt-6 border-t border-deep-green/10 pt-5">
+                  <div className="flex items-start gap-3">
+                    <FiCheckCircle
+                      className="mt-0.5 h-4 w-4 shrink-0 text-forest-green"
+                      aria-hidden="true"
+                    />
+
+                    <p className="text-sm leading-relaxed text-charcoal/85">
+                      {work.outcome}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex justify-end">
+                    <motion.span
+                      animate={
+                        prefersReducedMotion
+                          ? {}
+                          : { x: [0, 4, 0] }
+                      }
+                      transition={{
+                        duration: 1.5,
+                        repeat: Infinity,
+                        repeatDelay: 2,
+                      }}
+                      className="text-forest-green"
+                    >
+                      <FiArrowUpRight
+                        className="h-5 w-5"
+                        aria-hidden="true"
+                      />
+                    </motion.span>
+                  </div>
                 </div>
-              </article>
+              </motion.article>
             ))}
-          </div>
+          </motion.div>
         </div>
       </section>
 

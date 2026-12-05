@@ -1,4 +1,3 @@
-// src/pages/Services.jsx
 import React, { useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { motion, useReducedMotion } from "framer-motion";
@@ -6,7 +5,7 @@ import { FiArrowRight, FiCheck } from "react-icons/fi";
 import SectionHeading from "../components/SectionHeading";
 import CTASection from "../components/CTASection";
 import { COMPANY_INFO } from "../data/company";
-import { SERVICES, ENGAGEMENT_MODELS } from "../data/services";
+import { SERVICES } from "../data/services";
 
 const SERVICES_HERO_IMAGE =
   "https://images.unsplash.com/photo-1781246435700-afec19012b45?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
@@ -68,8 +67,7 @@ export default function Services() {
               Our Services
             </h1>
             <p className="mt-4 text-base sm:text-xl leading-relaxed text-soft-sage">
-              Six integrated advisory, evaluation, research and capacity
-              development pillars—available individually or combined into
+              Six integrated pillars—available standalone or combined for
               end-to-end support.
             </p>
           </motion.div>
@@ -83,7 +81,7 @@ export default function Services() {
       >
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
           <p className="font-display text-xs font-bold tracking-[0.14em] uppercase text-charcoal/70 mb-3">
-            Click to explore by service area
+            CLICK TO EXPLORE BY SERVICE AREA
           </p>
           <div className="flex flex-wrap gap-2.5">
             {SERVICES.map((service, idx) => (
@@ -106,15 +104,15 @@ export default function Services() {
         className="bg-warm-ivory py-16 sm:py-20"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-14">
+          <div className="mb-12">
             <SectionHeading
-              eyebrow="What we do"
+              eyebrow="What We Do"
               title="Six Integrated Practice Areas"
-              description="Every assignment is tailored to your institutional context, combining rigorous methods with practical outputs your teams can use immediately."
+              description="Practical methods and decision-ready outputs tailored to your context."
             />
           </div>
 
-          <div className="space-y-12 sm:space-y-16">
+          <div className="space-y-12 sm:space-y-14">
             {SERVICES.map((service, index) => {
               const isReversed = index % 2 === 1;
 
@@ -127,7 +125,7 @@ export default function Services() {
                   <div className="grid grid-cols-1 lg:grid-cols-12">
                     {/* Relatable Image Column */}
                     <div
-                      className={`lg:col-span-5 relative min-h-[260px] sm:min-h-[340px] bg-deep-green ${
+                      className={`lg:col-span-5 relative min-h-[260px] sm:min-h-[320px] bg-deep-green ${
                         isReversed ? "lg:order-2" : "lg:order-1"
                       }`}
                     >
@@ -148,7 +146,7 @@ export default function Services() {
 
                     {/* Content Column */}
                     <div
-                      className={`lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between ${
+                      className={`lg:col-span-7 p-6 sm:p-8 flex flex-col justify-between ${
                         isReversed ? "lg:order-1" : "lg:order-2"
                       }`}
                     >
@@ -156,22 +154,22 @@ export default function Services() {
                         <h2 className="font-display text-xl sm:text-2xl lg:text-3xl font-bold leading-snug text-deep-green">
                           {service.title}
                         </h2>
-                        <p className="mt-3 text-base leading-relaxed text-charcoal/90">
+                        <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-charcoal/90">
                           {service.summary}
                         </p>
 
-                        <div className="mt-6">
-                          <h3 className="font-display text-xs font-bold tracking-[0.14em] uppercase text-warm-orange mb-3.5">
-                            Key Offerings &amp; Deliverables
+                        <div className="mt-5">
+                          <h3 className="font-display text-xs font-bold tracking-[0.14em] uppercase text-warm-orange mb-3">
+                            Key Deliverables
                           </h3>
-                          <ul className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                          <ul className="grid grid-cols-1 gap-2 sm:grid-cols-2">
                             {service.subServices.map((item) => (
                               <li
                                 key={item}
-                                className="flex items-start gap-2.5 text-sm leading-relaxed text-charcoal"
+                                className="flex items-start gap-2 text-sm leading-snug text-charcoal"
                               >
                                 <FiCheck
-                                  className="mt-1 h-4 w-4 text-forest-green shrink-0"
+                                  className="mt-0.5 h-4 w-4 text-forest-green shrink-0"
                                   aria-hidden="true"
                                 />
                                 <span>{item}</span>
@@ -181,8 +179,7 @@ export default function Services() {
                         </div>
                       </div>
 
-                      <div className="mt-8 pt-5 border-t border-deep-green/10 flex flex-wrap items-center justify-between gap-4">
-                        
+                      <div className="mt-6 pt-4 border-t border-deep-green/10 flex flex-wrap items-center justify-between gap-4">
                         <Link
                           to="/contact"
                           className="inline-flex items-center gap-2 font-display text-sm font-semibold text-forest-green transition-colors hover:text-deep-green"
@@ -203,45 +200,10 @@ export default function Services() {
         </div>
       </section>
 
-      {/* D. Flexible Engagement Models */}
-      <section
-        aria-labelledby="engagement-models-heading"
-        className="bg-white py-16 sm:py-20 border-t border-deep-green/10"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-12">
-            <SectionHeading
-              eyebrow="How We Engage"
-              title="Flexible Partnership & Engagement Models"
-              description="Whether you need an independent evaluation, a bespoke analytical platform or ongoing advisory support, we structure engagements around your timeline and governance needs."
-            />
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
-            {ENGAGEMENT_MODELS.map((model, idx) => (
-              <div
-                key={model.id}
-                className="rounded-sm bg-warm-ivory p-6 sm:p-8 border border-deep-green/12"
-              >
-                <span className="font-display text-xs font-bold text-warm-orange">
-                  0{idx + 1}
-                </span>
-                <h3 className="mt-2 font-display text-lg sm:text-xl font-bold text-deep-green">
-                  {model.title}
-                </h3>
-                <p className="mt-3 text-sm sm:text-base leading-relaxed text-charcoal/85">
-                  {model.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* E. Final CTA */}
+      {/* D. Final CTA */}
       <CTASection
         heading="Need tailored advisory or evaluation support?"
-        supportingText="Share your terms of reference or programme objectives and our multidisciplinary team will design a clear, practical scope."
+        supportingText="Share your terms of reference to scope a clear, practical engagement."
         buttonLabel="Discuss Your Assignment"
         buttonTo="/contact"
       />

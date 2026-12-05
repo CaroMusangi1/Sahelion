@@ -1,20 +1,230 @@
-import React, { useEffect } from "react";
-import { motion, useReducedMotion } from "framer-motion";
-import { FiCheckCircle, FiShield, FiSliders } from "react-icons/fi";
+// src/pages/Approach.jsx
+import React, { useEffect, useState } from "react";
+import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
+import { FiCheckCircle, FiSliders } from "react-icons/fi";
 import SectionHeading from "../components/SectionHeading";
 import CTASection from "../components/CTASection";
 import {
   COMPANY_INFO,
   APPROACH_DETAILED_STAGES,
   DATA_QUALITY_PILLARS,
-  ETHICS_AND_INCLUSION,
 } from "../data/company";
 
 const APPROACH_HERO_IMAGE =
   "https://images.unsplash.com/photo-1523726491678-bf852e717f6a?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
 
+const APPROACH_FIELD_PHOTO =
+  "https://images.unsplash.com/photo-1764250766584-c0259d99908f?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D";
+
+const COMMITMENTS = [
+  {
+    title: "Decision-First",
+    text: "Every metric maps to a real decision.",
+  },
+  {
+    title: "Mixed-Methods",
+    text: "Quantitative rigour + field context.",
+  },
+  {
+    title: "Team Ownership",
+    text: "Tools and skills your team keeps.",
+  },
+];
+
+const STAGE_COLORS = [
+  "#143d29", // deep-green
+  "#1f5c3d", // forest-green
+  "#d97724", // warm-orange
+  "#2c6e49",
+  "#c4651a",
+];
+
+function MethodologyPieChart({ stages, selectedStep, onSelectStep, prefersReducedMotion }) {
+  const count = stages.length;
+  const sliceAngle = 360 / count;
+  const activeStage = stages[selectedStep] || stages[0];
+
+  const polarToCartesian = (cx, cy, r, angleDeg) => {
+    const rad = ((angleDeg - 90) * Math.PI) / 180;
+    return {
+      x: cx + r * Math.cos(rad),
+      y: cy + r * Math.sin(rad),
+    };
+  };
+
+  const createSlicePath = (cx, cy, outerR, innerR, startAngle, endAngle) => {
+    const outerStart = polarToCartesian(cx, cy, outerR, startAngle);
+    const outerEnd = polarToCartesian(cx, cy, outerR, endAngle);
+    const innerEnd = polarToCartesian(cx, cy, innerR, endAngle);
+    const innerStart = polarToCartesian(cx, cy, innerR, startAngle);
+    const largeArc = endAngle - startAngle > 180 ? 1 : 0;
+
+    return [
+      `M ${outerStart.x} ${outerStart.y}`,
+      `A ${outerR} ${outerR} 0 ${largeArc} 1 ${outerEnd.x} ${outerEnd.y}`,
+      `L ${innerEnd.x} ${innerEnd.y}`,
+      `A ${innerR} ${innerR} 0 ${largeArc} 0 ${innerStart.x} ${innerStart.y}`,
+      "Z",
+    ].join(" ");
+  };
+
+  return (
+    <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+      {/* Left: Interactive Methodology Pie Chart */}
+      <div className="lg:col-span-6 flex flex-col items-center">
+        <div className="relative w-72 h-72 sm:w-80 sm:h-80">
+          <svg
+            viewBox="0 0 280 280"
+            className="w-full h-full drop-shadow-sm"
+            role="img"
+            aria-label="Interactive pie chart of the five methodology stages"
+          >
+            {stages.map((stage, idx) => {
+              const startAngle = idx * sliceAngle + 1.5;
+              const endAngle = (idx + 1) * sliceAngle - 1.5;
+              const isActive = idx === selectedStep;
+              const midAngle = startAngle + (endAngle - startAngle) / 2;
+              const shiftDist = isActive && !prefersReducedMotion ? 7 : 0;
+              const shift = polarToCartesian(0, 0, shiftDist, midAngle);
+              const labelPos = polarToCartesian(140, 140, 96, midAngle);
+
+              return (
+                <motion.g
+                  key={stage.step}
+                  animate={
+                    prefersReducedMotion
+                      ? {}
+                      : { x: shift.x, y: shift.y, scale: isActive ? 1.02 : 1 }
+                  }
+                  transition={{ type: "spring", stiffness: 280, damping: 22 }}
+                  style={{ transformOrigin: "140px 140px" }}
+                  className="cursor-pointer"
+                  onClick={() => onSelectStep(idx)}
+                >
+                  <path
+                    d={createSlicePath(140, 140, 128, 46, startAngle, endAngle)}
+                    fill={STAGE_COLORS[idx % STAGE_COLORS.length]}
+                    opacity={isActive ? 1 : 0.72}
+                    stroke="#ffffff"
+                    strokeWidth="2"
+                  />
+                  <text
+                    x={labelPos.x}
+                    y={labelPos.y}
+                    textAnchor="middle"
+                    dominantBaseline="central"
+                    fill="#ffffff"
+                    className="pointer-events-none select-none font-display text-[11px] font-bold"
+                  >
+                    {stage.step}
+                  </text>
+                </motion.g>
+              );
+            })}
+
+            {/* Center Hub */}
+            <circle
+              cx="140"
+              cy="140"
+              r="42"
+              fill="#ffffff"
+              stroke="#143d29"
+              strokeOpacity="0.15"
+              strokeWidth="2"
+            />
+            <text
+              x="140"
+              y="135"
+              textAnchor="middle"
+              fill="#143d29"
+              className="select-none font-display text-[13px] font-extrabold"
+            >
+              {activeStage.step}/0{count}
+            </text>
+            <text
+              x="140"
+              y="151"
+              textAnchor="middle"
+              fill="#4b5563"
+              className="select-none font-display text-[9px] font-semibold uppercase tracking-wider"
+            >
+              {activeStage.title}
+            </text>
+          </svg>
+        </div>
+
+        {/* Step Pills */}
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          {stages.map((stage, idx) => {
+            const isActive = idx === selectedStep;
+            return (
+              <button
+                key={stage.step}
+                type="button"
+                onClick={() => onSelectStep(idx)}
+                className={`rounded-sm px-2.5 py-1 font-display text-xs font-semibold transition-colors ${
+                  isActive
+                    ? "bg-deep-green text-warm-ivory"
+                    : "bg-white text-deep-green border border-deep-green/15 hover:bg-soft-sage/60"
+                }`}
+              >
+                {stage.step} {stage.title}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Right: Selected Methodology Step Details */}
+      <div className="lg:col-span-6">
+        <AnimatePresence mode="wait">
+          <motion.div
+            key={activeStage.step}
+            initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={prefersReducedMotion ? {} : { opacity: 0, y: -10 }}
+            transition={{ duration: 0.24, ease: "easeOut" }}
+            className="rounded-sm border border-deep-green/15 bg-warm-ivory p-6 sm:p-8"
+          >
+            <span className="font-display text-xs font-bold uppercase tracking-widest text-warm-orange">
+              Step {activeStage.step} of 0{count}
+            </span>
+            <h3 className="mt-1 font-display text-2xl font-bold text-deep-green">
+              {activeStage.title}
+            </h3>
+            <p className="mt-1 font-display text-sm font-semibold text-forest-green">
+              {activeStage.subtitle}
+            </p>
+
+            <div className="mt-5 pt-4 border-t border-deep-green/10">
+              <p className="font-display text-xs font-bold tracking-[0.14em] uppercase text-charcoal/70 mb-3">
+                Key Outputs
+              </p>
+              <ul className="space-y-2.5">
+                {activeStage.deliverables.map((item) => (
+                  <li
+                    key={item}
+                    className="flex items-start gap-2.5 rounded-sm bg-white p-3 border border-deep-green/10 text-sm text-charcoal"
+                  >
+                    <FiCheckCircle
+                      className="mt-0.5 h-4 w-4 text-forest-green shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+        </AnimatePresence>
+      </div>
+    </div>
+  );
+}
+
 export default function Approach() {
   const prefersReducedMotion = useReducedMotion();
+  const [selectedStep, setSelectedStep] = useState(0);
 
   useEffect(() => {
     document.title = "Our Approach | Sahelion Africa Group Ltd";
@@ -57,241 +267,122 @@ export default function Approach() {
               Our Approach
             </h1>
             <p className="mt-4 text-base sm:text-xl leading-relaxed text-soft-sage">
-              A disciplined, participatory and ethical methodology that turns
-              complex field evidence into decisions leaders can stand behind.
+              Clear methods and practical evidence built for African decisions.
             </p>
           </motion.div>
         </div>
       </section>
 
-      {/* B. Methodological Philosophy */}
+      {/* B. Compact Philosophy + Visual */}
       <section
         aria-labelledby="philosophy-heading"
-        className="bg-warm-ivory py-16 sm:py-20"
+        className="bg-warm-ivory py-14 sm:py-18"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7 space-y-5">
+          <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-6 space-y-5">
               <SectionHeading
                 eyebrow="How We Work"
-                title="Global Technical Rigour, Grounded in African Reality"
+                title="Global Standards, Local Context"
+                description="Credible methods paired with practical field insight."
               />
-              <p className="text-base sm:text-lg leading-relaxed text-charcoal">
-                Good evidence is only valuable when it is credible enough to
-                withstand scrutiny and practical enough for decision-makers to
-                use.
-              </p>
-              <p className="text-base leading-relaxed text-charcoal/90">
-                At Sahelion Africa Group, we combine internationally recognised
-                evaluation, econometric and data science standards with deep
-                contextual knowledge of African institutions, communities and
-                languages. 
-              </p>
+
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {COMMITMENTS.map((item) => (
+                  <div
+                    key={item.title}
+                    className="rounded-sm bg-white p-4 border border-deep-green/12"
+                  >
+                    <h2 className="font-display text-sm font-bold text-deep-green">
+                      {item.title}
+                    </h2>
+                    <p className="mt-1 text-xs leading-relaxed text-charcoal/80">
+                      {item.text}
+                    </p>
+                  </div>
+                ))}
+              </div>
             </div>
 
-            <div className="lg:col-span-5 rounded-sm bg-white p-6 sm:p-8 border border-deep-green/15 space-y-5">
-              <p className="font-display text-xs font-bold tracking-[0.16em] uppercase text-warm-orange">
-                 Guiding Commitments
-              </p>
-              <ul className="space-y-4">
-                <li className="flex items-start gap-3">
-                  <FiCheckCircle
-                    className="mt-1 h-5 w-5 text-forest-green shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h2 className="font-display text-base font-bold text-deep-green">
-                      Decision-First Design
-                    </h2>
-                    <p className="mt-1 text-sm leading-relaxed text-charcoal/85">
-                      Every indicator, survey question and analytical model is
-                      mapped directly to a decision your team needs to make.
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <FiCheckCircle
-                    className="mt-1 h-5 w-5 text-forest-green shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h2 className="font-display text-base font-bold text-deep-green">
-                      Mixed-Methods Triangulation
-                    </h2>
-                    <p className="mt-1 text-sm leading-relaxed text-charcoal/85">
-                      We pair quantitative precision with qualitative depth and
-                      spatial intelligence to explain both what happened and why.
-                    </p>
-                  </div>
-                </li>
-                <li className="flex items-start gap-3">
-                  <FiCheckCircle
-                    className="mt-1 h-5 w-5 text-forest-green shrink-0"
-                    aria-hidden="true"
-                  />
-                  <div>
-                    <h2 className="font-display text-base font-bold text-deep-green">
-                      Lasting Institutional Ownership
-                    </h2>
-                    <p className="mt-1 text-sm leading-relaxed text-charcoal/85">
-                      We transfer tools, codebooks, dashboards and practical
-                      training so internal teams sustain the system independently.
-                    </p>
-                  </div>
-                </li>
-              </ul>
+            <div className="lg:col-span-6">
+              <img
+                src={APPROACH_FIELD_PHOTO}
+                alt="Field research and team strategy review"
+                className="h-60 w-full rounded-sm object-cover border border-deep-green/15 sm:h-72"
+              />
             </div>
           </div>
         </div>
       </section>
 
-      {/* C. Five-Stage Evidence-to-Action Process */}
+      {/* C. Five-Stage Methodology Pie Chart */}
       <section
         aria-labelledby="five-stage-heading"
-        className="bg-white py-16 sm:py-20 border-y border-deep-green/10"
+        className="bg-white py-14 sm:py-18 border-y border-deep-green/10"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-14">
+          <div className="mb-8">
             <SectionHeading
-              eyebrow="End-to-End Methodology"
-              title="Our Five-Stage Delivery Process"
-              description="From initial scoping to stakeholder validation and capacity handover, every assignment moves through five transparent, quality-gated stages."
+              eyebrow="Step by Step"
+              title="Five-Stage Delivery"
+              description="Click a pie slice or step pill to explore each stage."
             />
           </div>
 
-          <div className="space-y-6">
-            {APPROACH_DETAILED_STAGES.map((stage) => (
-              <article
-                key={stage.step}
-                className="rounded-sm border border-deep-green/15 bg-warm-ivory p-6 sm:p-8"
-              >
-                <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start">
-                  {/* Stage Badge & Heading */}
-                  <div className="lg:col-span-4 flex items-start gap-4">
-                    <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-deep-green font-display text-base font-extrabold text-warm-orange">
-                      {stage.step}
-                    </span>
-                    <div>
-                      <h3 className="font-display text-xl sm:text-2xl font-bold text-deep-green">
-                        {stage.title}
-                      </h3>
-                      <p className="mt-1 font-display text-xs sm:text-sm font-semibold text-forest-green">
-                        {stage.subtitle}
-                      </p>
-                    </div>
-                  </div>
-
-                  {/* Description & Concrete Deliverables */}
-                  <div className="lg:col-span-8 space-y-4">
-                    <p className="text-sm sm:text-base leading-relaxed text-charcoal/90">
-                      {stage.description}
-                    </p>
-                    <div className="pt-3 border-t border-deep-green/10">
-                      <p className="font-display text-xs font-bold tracking-[0.14em] uppercase text-warm-orange mb-2.5">
-                        Key Stage Outputs
-                      </p>
-                      <ul className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                        {stage.deliverables.map((item) => (
-                          <li
-                            key={item}
-                            className="flex items-start gap-2 rounded-sm bg-white px-3.5 py-2.5 border border-deep-green/10 text-xs sm:text-sm text-charcoal"
-                          >
-                            <FiCheckCircle
-                              className="mt-0.5 h-4 w-4 text-forest-green shrink-0"
-                              aria-hidden="true"
-                            />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
+          <MethodologyPieChart
+            stages={APPROACH_DETAILED_STAGES}
+            selectedStep={selectedStep}
+            onSelectStep={setSelectedStep}
+            prefersReducedMotion={prefersReducedMotion}
+          />
         </div>
       </section>
 
-      {/* D. Data Quality Assurance (DQA) Framework */}
+      {/* D. Data Quality Assurance */}
       <section
         aria-labelledby="dqa-heading"
-        className="bg-soft-sage py-16 sm:py-20"
+        className="bg-soft-sage py-14 sm:py-18"
       >
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+          <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
             <SectionHeading
-              eyebrow="Audited Evidence"
-              title="Data Quality Assurance Standards"
-              description="Credible conclusions depend on clean, verifiable data. Every study follows a four-tier quality assurance protocol from instrument design to final sign-off."
+              eyebrow="Quality First"
+              title="Data Quality Assurance"
+              description="Four checks protecting every dataset from collection to sign-off."
             />
             <div className="inline-flex items-center gap-2 self-start rounded-sm bg-deep-green px-4 py-2 font-display text-xs font-bold tracking-wider uppercase text-white">
-              <FiSliders className="h-4 w-4 text-warm-orange" aria-hidden="true" />
-              <span>Zero-Compromise DQA</span>
+              <FiSliders
+                className="h-4 w-4 text-warm-orange"
+                aria-hidden="true"
+              />
+              <span>Audited Data</span>
             </div>
           </div>
 
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {DATA_QUALITY_PILLARS.map((pillar, index) => (
-              <div
+              <motion.div
                 key={pillar.title}
-                className="rounded-sm bg-white p-6 sm:p-8 border border-deep-green/12"
+                whileHover={prefersReducedMotion ? {} : { y: -3 }}
+                transition={{ duration: 0.18 }}
+                className="rounded-sm bg-white p-5 border border-deep-green/12"
               >
-                <span className="font-display text-xs font-bold text-warm-orange">
+                <span className="font-display text-xs font-extrabold text-warm-orange">
                   0{index + 1}
                 </span>
-                <h3 className="mt-2 font-display text-lg sm:text-xl font-bold text-deep-green">
+                <h3 className="mt-2 font-display text-base font-bold text-deep-green">
                   {pillar.title}
                 </h3>
-                <p className="mt-2.5 text-sm sm:text-base leading-relaxed text-charcoal/85">
-                  {pillar.description}
-                </p>
-              </div>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* E. Ethics, Safeguarding & Inclusion */}
-      <section
-        aria-labelledby="ethics-inclusion-heading"
-        className="bg-warm-ivory py-16 sm:py-20 border-t border-deep-green/10"
-      >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-            <SectionHeading
-              eyebrow="Safeguarding & Equity"
-              title="Ethics, Privacy and Inclusion"
-              description="We uphold strict ethical safeguards and inclusive measurement practices so every voice is respected and represented."
-            />
-            <div className="inline-flex items-center gap-2 self-start rounded-sm bg-forest-green px-4 py-2 font-display text-xs font-bold tracking-wider uppercase text-white">
-              <FiShield className="h-4 w-4 text-warm-orange" aria-hidden="true" />
-              <span>Participant Dignity First</span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2">
-            {ETHICS_AND_INCLUSION.map((item) => (
-              <div
-                key={item.title}
-                className="rounded-sm bg-white p-6 sm:p-8 border border-deep-green/15"
-              >
-                <h3 className="font-display text-lg sm:text-xl font-bold text-deep-green">
-                  {item.title}
-                </h3>
-                <p className="mt-3 text-sm sm:text-base leading-relaxed text-charcoal/85">
-                  {item.description}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* F. Final CTA */}
+      {/* E. Final CTA */}
       <CTASection
-        heading="Ready to design a rigorous study or MEL framework?"
-        supportingText="Let's discuss your evaluation questions, data needs and institutional goals."
+        heading="Planning a study or MEL system?"
+        supportingText="Let's scope a clear, practical approach around your goals."
         buttonLabel="Start a Conversation"
         buttonTo="/contact"
       />

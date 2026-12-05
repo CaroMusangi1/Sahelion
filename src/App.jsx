@@ -1,5 +1,6 @@
 import React from "react";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+import ScrollToTop from "./components/ScrollToTop";
 import MainLayout from "./layouts/MainLayout";
 import Home from "./pages/Home";
 import About from "./pages/About";
@@ -25,27 +26,16 @@ function PlaceholderPage({ title }) {
 export default function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
       <MainLayout>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/about" element={<About />} />
-          <Route
-            path="/services"
-            element={<Services />}
-          />
-          <Route
-            path="/approach"
-            element={<Approach />}
-          />
-          <Route
-            path="/impact"
-            element={<Impact />}
-          />
+          <Route path="/services" element={<Services />} />
+          <Route path="/approach" element={<Approach />} />
+          <Route path="/impact" element={<Impact />} />
           <Route path="/team" element={<Team />} />
-          <Route
-            path="/contact"
-            element={<Contact />}
-          />
+          <Route path="/contact" element={<Contact />} />
         </Routes>
       </MainLayout>
     </BrowserRouter>

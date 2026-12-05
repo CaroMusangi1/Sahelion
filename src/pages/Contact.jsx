@@ -214,6 +214,7 @@ export default function Contact() {
                       Headquarters
                     </h2>
                     <p className="mt-1 text-sm text-charcoal/85">
+                      Race Course,Ngong road -
                       Nairobi, Kenya
                     </p>
                   </div>
