@@ -10,7 +10,7 @@ export const IMPACT_OUTCOMES = [
     sector: "Climate & Food Systems",
     headline: "Agro-Ecology & Climate Adaptation Measurement",
     statement:
-      "FAO TAPE assessments, climate vulnerability mapping, and resilience evaluations guiding smallholder adaptation investments across East Africa.",
+      "FAO TAPE assessments, climate vulnerability mapping and resilience evaluations guiding smallholder adaptation investments across East Africa.",
     metric: "Cross-regional climate & agro-ecology diagnostics",
   },
   {
@@ -18,7 +18,7 @@ export const IMPACT_OUTCOMES = [
     sector: "Health, Education & GESI",
     headline: "Disability- & Gender-Disaggregated Accountability",
     statement:
-      "Systematic use of Washington Group disability tools and GESI frameworks so women, youth, and persons with disabilities are counted in programme results.",
+      "Systematic use of Washington Group disability tools and GESI frameworks so women, youth and persons with disabilities are counted in programme results.",
     metric: "100% GESI & disability-disaggregated study designs",
   },
   {
@@ -26,7 +26,7 @@ export const IMPACT_OUTCOMES = [
     sector: "MEL Systems & Digital Tools",
     headline: "Institutional Systems Teams Keep & Run",
     statement:
-      "Custom CAPI workflows, automated quality dashboards, and hands-on MEL training transferred directly to partner staff before handover.",
+      "Custom CAPI workflows, automated quality dashboards and hands-on MEL training transferred directly to partner staff before handover.",
     metric: "USD 22M+ in donor portfolios supported by team members",
   },
 ];
@@ -38,7 +38,7 @@ export const REPRESENTATIVE_ENGAGEMENTS = [
     sector: "MERLI & Consortium Governance",
     title: "Multi-Agency Consortium MEL Harmonisation",
     scope:
-      "Aligned results frameworks, shared indicators, and data quality standards across five implementing agencies under a single donor portfolio.",
+      "Aligned results frameworks, shared indicators and data quality standards across five implementing agencies under a single donor portfolio.",
     outcome:
       "Unified quarterly reporting and comparable outcome tracking across all consortium partners.",
   },

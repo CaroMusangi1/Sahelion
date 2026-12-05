@@ -44,11 +44,11 @@ const FOUNDER_PROFILE = {
 const ASSOCIATE_SPECIALTIES = [
   {
     title: "Statisticians",
-    focus: "Survey sampling, econometric modelling, and quantitative data analysis.",
+    focus: "Survey sampling, econometric modelling and quantitative data analysis.",
   },
   {
     title: "Qualitative Research Specialists",
-    focus: "Participatory inquiry, key informant interviews, focus groups, and thematic synthesis.",
+    focus: "Participatory inquiry, key informant interviews, focus groups and thematic synthesis.",
   },
   {
     title: "Gender Specialists",
@@ -56,11 +56,11 @@ const ASSOCIATE_SPECIALTIES = [
   },
   {
     title: "Dashboard Developers",
-    focus: "Interactive Power BI, MIS, and automated data visualisation pipelines.",
+    focus: "Interactive Power BI, MIS and automated data visualisation pipelines.",
   },
   {
     title: "Field Supervisors",
-    focus: "Enumerator training, mobile CAPI deployment, and daily field quality audits.",
+    focus: "Enumerator training, mobile CAPI deployment and daily field quality audits.",
   },
 ];
 
@@ -269,7 +269,7 @@ export default function Team() {
       {/* D. Final CTA */}
       <CTASection
         heading="Work directly with our leadership and specialist team"
-        supportingText="Share your Terms of Reference or evaluation needs—we respond within two working days."
+        supportingText="Share your Terms of Reference or evaluation needs. We respond within two working days."
         buttonLabel="Contact Our Team"
         buttonTo="/contact"
       />

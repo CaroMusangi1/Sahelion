@@ -83,7 +83,7 @@ export default function Services() {
       >
         <div className="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8">
           <p className="font-display text-xs font-bold tracking-[0.14em] uppercase text-charcoal/70 mb-3">
-            Click to Jump  Service Area
+            Click to explore by service area
           </p>
           <div className="flex flex-wrap gap-2.5">
             {SERVICES.map((service, idx) => (
@@ -108,8 +108,8 @@ export default function Services() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-14">
             <SectionHeading
-              eyebrow="Core Capabilities"
-              title="Comprehensive Technical & Advisory Solutions"
+              eyebrow="What we do"
+              title="Six Integrated Practice Areas"
               description="Every assignment is tailored to your institutional context, combining rigorous methods with practical outputs your teams can use immediately."
             />
           </div>
@@ -241,7 +241,7 @@ export default function Services() {
       {/* E. Final CTA */}
       <CTASection
         heading="Need tailored advisory or evaluation support?"
-        supportingText="Share your terms of reference or programme objectives, and our multidisciplinary team will design a clear, practical scope."
+        supportingText="Share your terms of reference or programme objectives and our multidisciplinary team will design a clear, practical scope."
         buttonLabel="Discuss Your Assignment"
         buttonTo="/contact"
       />

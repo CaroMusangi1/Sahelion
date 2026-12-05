@@ -60,7 +60,7 @@ export default function StatsSection() {
             id="experience-stats-heading"
             className="font-display text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight text-white"
           >
-            Proven MEL and Advisory Experience Across Contexts
+            Proven MEL  and Advisory Experience Across Contexts
           </h2>
         </div>
 

@@ -182,7 +182,7 @@ export default function Impact() {
             </h1>
             <p className="mt-4 text-base sm:text-xl leading-relaxed text-soft-sage">
               Measuring what works, strengthening institutions, and turning
-              rigorous evidence into lasting social, economic, and
+              rigorous evidence into lasting social, economic and
               environmental outcomes.
             </p>
           </motion.div>

@@ -65,7 +65,7 @@ export default function Home() {
             </h1>
             <p className="mt-6 text-base sm:text-xl leading-relaxed text-soft-sage max-w-2xl">
               We help NGOs, foundations, donors and governments measure what is
-              working, for whom and why, and turn their data into decisions they
+              working, for whom and why and turn their data into decisions they
               can defend.
             </p>
 

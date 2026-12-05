@@ -73,7 +73,7 @@ export const SERVICES = [
     summary:
       "We provide rigorous economic analysis, policy diagnostics and market systems research to inform public investment, regulatory reform and private-sector growth.",
     image:
-      "https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=1200&q=80",
+      "https://plus.unsplash.com/premium_photo-1661634411925-083e5d0ef234?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D",
     imageAlt:
       "Policy specialists and economic advisors collaborating during a strategy session",
     subServices: [
