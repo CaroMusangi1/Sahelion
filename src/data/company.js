@@ -16,7 +16,7 @@ export const COMPANY_INFO = {
     "Hello Sahelion Africa Group Ltd, I would like to enquire about your advisory, research, or evaluation services.",
   introHeading: "Evidence that informs. Innovation that transforms.",
   introText:
-    "Pan-African advisory, research, and evaluation helping institutions drive sustainable development across Africa.",
+    "Pan-African advisory, research and evaluation helping institutions drive sustainable development across Africa.",
 };
 
 export const WHY_SAHELION = [

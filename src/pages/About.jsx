@@ -183,7 +183,7 @@ export default function About() {
                 title="Who We Are"
               />
               <p className="text-base sm:text-lg leading-relaxed text-charcoal">
-                We help NGOs, foundations, donors, and governments measure what
+                We help NGOs, foundations, donors and governments measure what
                 works and turn data into defensible decisions.
               </p>
               <p className="text-base leading-relaxed text-charcoal/90">
