@@ -1,22 +1,16 @@
 import React from "react";
+import sahelionLogo from "../assets/images/logos/sahelion-logo.png";
 
-// Place official logo asset at src/assets/images/logos/sahelion-logo.svg (or .png)
-// and import it here when available, preserving aspect ratio without distortion.
 export default function BrandLogo({ variant = "light" }) {
   const isDarkSurface = variant === "dark";
 
   return (
     <span className="inline-flex items-center gap-3 select-none">
-      <span
-        className={`flex h-10 w-10 items-center justify-center rounded-sm font-display text-base font-bold tracking-tight ${
-          isDarkSurface
-            ? "bg-warm-ivory text-deep-green"
-            : "bg-forest-green text-warm-ivory"
-        }`}
-        aria-hidden="true"
-      >
-        SA
-      </span>
+      <img
+        src={sahelionLogo}
+        alt="Sahelion Africa Group Logo"
+        className="h-15 w-auto shrink-0 object-contain"
+      />
       <span className="flex flex-col leading-tight">
         <span
           className={`font-display text-sm sm:text-base font-bold tracking-tight ${
