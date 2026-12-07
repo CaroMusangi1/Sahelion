@@ -3,6 +3,7 @@ import SectionHeading from "./SectionHeading";
 
 import govKenyaLogo from "../assets/images/partners/gov-kenya.jpeg";
 import govUgandaLogo from "../assets/images/partners/gov-uganda.jpeg";
+import govTanzaniaLogo from "../assets/images/partners/gov-tanzania.jpeg";
 import viAgroforestryLogo from "../assets/images/partners/vi-agroforestry.jpeg";
 import handInHandLogo from "../assets/images/partners/hand-in-hand.jpeg";
 import actionAgainstHungerLogo from "../assets/images/partners/action-against-hunger.jpeg";
@@ -21,6 +22,11 @@ export const TRUSTED_BY_PARTNERS = [
     id: "gov-uganda",
     name: "Government of Uganda",
     logoSrc: govUgandaLogo,
+  },
+  {
+    id: "gov-tanzania",
+    name: "Government of Tanzania",
+    logoSrc: govTanzaniaLogo,
   },
   {
     id: "vi-agroforestry",
@@ -91,12 +97,12 @@ export default function TrustedBySection({
   className = "bg-white py-14 sm:py-16 border-t border-deep-green/10",
 }) {
   return (
-    <section aria-labelledby="trusted-by-heading" className={className}>
+    <section aria-labelledby="our-partners-heading" className={className}>
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="mb-8">
+        <div className="mb-10">
           <SectionHeading
-            eyebrow="Institutional Credibility"
-            title="Trusted By"
+            id="our-partners-heading"
+            eyebrow="Our Partners"
             description="Governments, development agencies, and foundations across our team's portfolio."
           />
         </div>
