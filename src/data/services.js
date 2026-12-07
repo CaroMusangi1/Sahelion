@@ -104,6 +104,8 @@ export const SERVICES = [
       "Gender Equality and Social Inclusion (GESI) audits and mainstreaming",
       "Disability inclusion assessments using Washington Group tools",
       "Humanitarian-development nexus and community resilience studies",
+      "Maternal, newborn and child health (MNCH)",
+      "Sexual reproductive health and rights (SRHR)",
     ],
   },
   {

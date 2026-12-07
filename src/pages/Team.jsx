@@ -12,33 +12,42 @@ const TEAM_LEADS = [
   {
     name: "Ambrose Wanjala",
     initials: "AW",
-    role: "Director, Impact Evaluation and Learning",
+    role: "Director – Impact Evaluation and Learning",
     qualifications: [
       "MSc Monitoring and Evaluation – Africa Nazarene University",
       "BSc Statistics and Economics – Kisii University",
     ],
   },
-  {
+    {
+    name: "Georgina Wanza Kingola",
+    initials: "GK",
+    role: "Director – Strategy, People and Culture",
+    qualifications: [
+      "MSc Monitoring and Evaluation – Daystar University",
+      "BSc Information Science – Kenya Methodist University",
+    ],
+  },{
     name: "Telence Ligina",
     initials: "TL",
-    role: "Director, Field Services and Programs Coordination",
+    role: "Director – Field Services and Programs Coordination",
     qualifications: [
       "BSc Economics and Statistics – Kisii University",
     ],
   },
   {
-    name: "Georgina Wanza Kingola",
-    initials: "GK",
-    role: "Director, Strategy, People and Culture",
+    name: "Festus Malombe Mwinzi",
+    initials: "FM",
+    role: "Director – Research and Evidence",
     qualifications: [
-      "MSc Monitoring and Evaluation – Daystar University",
-      "BSc Information Science – Kenya Methodist University",
+      "PhD Candidate Research and Evaluation – Catholic University of East Africa",
+      "Msc Applied Statistics - Jomo Kenyatta University of Agriculture and Technology",
+      "BSc Economics and Statistics – Kisii University",
     ],
   },
   {
     name: "Ruth Wanjiku Mwangi",
     initials: "RM",
-    role: "Director of Programmes",
+    role: "Director – Programmes",
     qualifications: [
       "BSc Economics and Statistics – University of Nairobi",
       "MSc Monitoring and Evaluation – Daystar University",
