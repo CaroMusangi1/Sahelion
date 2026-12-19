@@ -17,9 +17,9 @@ const CONTACT_HERO_IMAGE =
   "https://images.unsplash.com/photo-1521791136064-7986c2920216?auto=format&fit=crop&w=1600&q=80";
 
 const OFFICIAL_EMAIL = "info@sahelionafricagroup.org";
-const OFFICIAL_PHONE_DISPLAY = "+254 725 254 947";
-const OFFICIAL_PHONE_TEL = "+254725254947";
-const OFFICIAL_WHATSAPP_NUMBER = "254725254947";
+const OFFICIAL_PHONE_DISPLAY = "+254 186 460 545";
+const OFFICIAL_PHONE_TEL = "+254186460545";
+const OFFICIAL_WHATSAPP_NUMBER = "254186460545";
 const DEFAULT_WHATSAPP_MESSAGE =
   "Hello Sahelion Africa Group, I would like to discuss a potential engagement.";
 

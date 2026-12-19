@@ -9,9 +9,9 @@ export const COMPANY_INFO = {
   registered: "11 May 2026",
   type: "Pan-African advisory, evaluation, research and impact consulting firm",
   email: "info@sahelionafricagroup.org",
-  phoneDisplay: "+254 725 254 947",
-  phoneHref: "tel:+254725254947",
-  whatsappNumber: "254725254947",
+  phoneDisplay: "+254 186 460 545",
+  phoneHref: "tel:+254186460545",
+  whatsappNumber: "254186460545",
   whatsappMessage:
     "Hello Sahelion Africa Group Ltd, I would like to enquire about your advisory, research, or evaluation services.",
   introHeading: "Evidence that informs. Innovation that transforms.",
